@@ -1,14 +1,12 @@
-from __future__ import annotations
-
-from sqlmodel import SQLModel, Field, Relationship
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+from sqlmodel import SQLModel, Field, Relationship
 
 
 class Link(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
+    id: Optional[int] = Field(default=None, primary_key=True)
     owner_id: int = Field(foreign_key="user.id", index=True)
-    short_code: str = Field(index=True)
+    short_code: str = Field(index=True, unique=True)  # 👈 уникальный
     target_url: str
     title: Optional[str] = None
     is_active: bool = True

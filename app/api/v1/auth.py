@@ -14,7 +14,6 @@ router = APIRouter()
 
 @router.post("/register", response_model=UserRead, status_code=201)
 def register(data: UserCreate, db: Session = Depends(get_db)):
-    # Проверяем уникальность email
     exists = db.exec(select(User).where(User.email == data.email)).first()
     if exists:
         raise HTTPException(status_code=400, detail="Email already registered")
@@ -27,10 +26,9 @@ def register(data: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=Token)
 def login(
-        form_data: OAuth2PasswordRequestForm = Depends(),  # стандарт для tokenUrl
+        form_data: OAuth2PasswordRequestForm = Depends(),
         db: Session = Depends(get_db),
 ):
-    # OAuth2PasswordRequestForm предоставляет username/password (username = email)
     user = db.exec(select(User).where(User.email == form_data.username)).first()
     if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(

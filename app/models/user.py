@@ -1,10 +1,7 @@
-from __future__ import annotations
-
 import enum
-from typing import List
-
-from sqlmodel import SQLModel, Field, Relationship
 from datetime import datetime
+from typing import Optional
+from sqlmodel import SQLModel, Field, Relationship
 
 
 class Role(str, enum.Enum):
@@ -13,10 +10,11 @@ class Role(str, enum.Enum):
 
 
 class User(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
+    id: Optional[int] = Field(default=None, primary_key=True)
     email: str = Field(index=True, unique=True)
     hashed_password: str
     role: Role = Field(default=Role.user)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
-    links: List["Link"] = Relationship(back_populates="owner")
+    # 👇 корректная аннотация для SQLModel
+    links: list["Link"] = Relationship(back_populates="owner")
