@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import enum
+from typing import List
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from datetime import datetime
 
 
@@ -17,3 +18,5 @@ class User(SQLModel, table=True):
     hashed_password: str
     role: Role = Field(default=Role.user)
     created_at: datetime = Field(default_factory=datetime.utcnow)
+
+    links: List["Link"] = Relationship(back_populates="owner")

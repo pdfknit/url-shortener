@@ -1,8 +1,10 @@
 from fastapi import FastAPI
+
+from app.api.v1.links import redirect_router
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.db.base import init_models
-from app.api.v1 import auth as auth_router
+from app.api.v1 import auth, links
 
 init_models()
 
@@ -21,4 +23,6 @@ def health():
     return {"status": "ok", "env": settings.ENV}
 
 
-app.include_router(auth_router.router, prefix="/v1/auth", tags=["auth"])
+app.include_router(auth.router, prefix="/v1/auth", tags=["auth"])
+app.include_router(links.router, prefix="/v1/links", tags=["links"])
+app.include_router(redirect_router)
